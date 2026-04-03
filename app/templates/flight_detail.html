@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Flight Details</title></head>
+<body>
+<a href="/">&larr; Back to search</a>
+<h1>Flight Details</h1>
+
+{% if error %}
+  <p style="color:red">Error: {{ error }}</p>
+{% elif info %}
+  <table border="1" cellpadding="5">
+    <tr><th>Flight Number</th><td>{{ info.flight_number }}</td></tr>
+    <tr><th>Departure Date</th><td>{{ info.departure_date }}</td></tr>
+    <tr><th>Aircraft</th><td>{{ info.plane_type }}</td></tr>
+    <tr><th>Capacity</th><td>{{ info.capacity }}</td></tr>
+    <tr><th>Seats Booked</th><td>{{ info.booked }}</td></tr>
+    <tr><th>Seats Available</th><td>{{ info.available }}</td></tr>
+  </table>
+{% else %}
+  <p>Flight not found.</p>
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head><title>Flight Search</title></head>
+<body>
+<h1>Search Flights</h1>
+<form method="POST">
+  <label>Origin airport code: <input type="text" name="origin" value="{{ form.get('origin','') }}" maxlength="3" required></label><br><br>
+  <label>Destination airport code: <input type="text" name="dest" value="{{ form.get('dest','') }}" maxlength="3" required></label><br><br>
+  <label>From date: <input type="date" name="date_from" value="{{ form.get('date_from','') }}" required></label><br><br>
+  <label>To date: <input type="date" name="date_to" value="{{ form.get('date_to','') }}" required></label><br><br>
+  <input type="submit" value="Search">
+</form>
+
+{% if error %}
+  <p style="color:red">Error: {{ error }}</p>
+{% endif %}
+
+{% if flights is not none %}
+  <h2>Results</h2>
+  {% if flights %}
+    <table border="1" cellpadding="5">
+      <tr>
+        <th>Flight Number</th>
+        <th>Departure Date</th>
+        <th>Origin</th>
+        <th>Destination</th>
+        <th>Departure Time</th>
+        <th>Details</th>
+      </tr>
+      {% for fn, dep_date, origin, dest, dep_time in flights %}
+      <tr>
+        <td>{{ fn }}</td>
+        <td>{{ dep_date }}</td>
+        <td>{{ origin }}</td>
+        <td>{{ dest }}</td>
+        <td>{{ dep_time }}</td>
+        <td><a href="/flight?fn={{ fn }}&date={{ dep_date }}">View seats</a></td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>No flights found.</p>
+  {% endif %}
+{% endif %}
+</body>
+</html>
